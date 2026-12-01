@@ -73,6 +73,11 @@ model Product {
   price Decimal @db.Decimal(10,2)
   images String[] @default([])
   variant String
+  colorVariants Json @default("[]")
+  mergedIntoId Int?
+  mergedInto Product? @relation("MergedProduct", fields: [mergedIntoId], references: [id], onDelete: Restrict)
+  mergedProducts Product[] @relation("MergedProduct")
+  @@index([mergedIntoId])
   campaign Campaign? @relation(fields: [campaignId], references: [id], onDelete: Restrict)
   campaignId Int?
   category Category @relation(fields:[categoryId], references: [id])
@@ -98,6 +103,8 @@ model OrderProduct {
   productId Int
   name String
   size String 
+  colorId String?
+  color String?
   quantity Int 
   image String
   order Order @relation(fields:[orderId], references:[id])
@@ -129,6 +136,8 @@ model CartProduct {
   productId Int
   name String
   size String 
+  colorId String?
+  color String?
   quantity Int
   image String
   cart Cart @relation(fields:[cartId], references:[id])

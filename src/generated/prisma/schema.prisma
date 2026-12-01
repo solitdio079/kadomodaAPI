@@ -64,20 +64,26 @@ model Address {
 }
 
 model Product {
-  id         Int       @id @default(autoincrement())
-  name       String
-  details    String    @default("")
-  sizes      String[]
-  total_qty  Int
-  price      Decimal   @db.Decimal(10, 2)
-  images     String[]  @default([])
-  variant    String
-  campaign   Campaign? @relation(fields: [campaignId], references: [id], onDelete: Restrict)
-  campaignId Int?
-  category   Category  @relation(fields: [categoryId], references: [id])
-  categoryId Int
-  isDemo     Boolean   @default(false)
-  seedKey    String?   @unique
+  id             Int       @id @default(autoincrement())
+  name           String
+  details        String    @default("")
+  sizes          String[]
+  total_qty      Int
+  price          Decimal   @db.Decimal(10, 2)
+  images         String[]  @default([])
+  variant        String
+  colorVariants  Json      @default("[]")
+  mergedIntoId   Int?
+  mergedInto     Product?  @relation("MergedProduct", fields: [mergedIntoId], references: [id], onDelete: Restrict)
+  mergedProducts Product[] @relation("MergedProduct")
+  campaign       Campaign? @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  campaignId     Int?
+  category       Category  @relation(fields: [categoryId], references: [id])
+  categoryId     Int
+  isDemo         Boolean   @default(false)
+  seedKey        String?   @unique
+
+  @@index([mergedIntoId])
 }
 
 model Order {
@@ -93,13 +99,15 @@ model Order {
 }
 
 model OrderProduct {
-  id        Int    @id @default(autoincrement())
+  id        Int     @id @default(autoincrement())
   productId Int
   name      String
   size      String
+  colorId   String?
+  color     String?
   quantity  Int
   image     String
-  order     Order  @relation(fields: [orderId], references: [id])
+  order     Order   @relation(fields: [orderId], references: [id])
   orderId   Int
 }
 
@@ -125,6 +133,8 @@ model CartProduct {
   productId Int
   name      String
   size      String
+  colorId   String?
+  color     String?
   quantity  Int
   image     String
   cart      Cart    @relation(fields: [cartId], references: [id])

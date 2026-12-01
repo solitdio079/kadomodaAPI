@@ -234,3 +234,44 @@ test('reference categories are seeded, editable as a tree, cycle-safe, and inclu
   const renamed = await request(`/category/${child.body.data.id}`, { method: 'PUT', token: adminToken, body: { name: 'Yeni isim' } });
   assert.equal(renamed.status, 200); assert.equal(renamed.body.data.parentId, parent.body.data.id);
 });
+
+test('grouped product persists independent color-size stock and cart snapshots', async () => {
+  const colors = [{ id: 'black', color: 'Siyah', sizes: [{ size: 'S', quantity: 2 }, { size: 'M', quantity: 0 }] }, { id: 'blue', color: 'Mavi', sizes: [{ size: 'M', quantity: 4 }] }];
+  const item = await prisma.product.create({ data: { name: 'Renkli test ürün', details: 'Ortak ürün açıklaması', price: '100', categoryId, variant: 'Siyah', sizes: ['S'], total_qty: 2 } });
+  const response = await request(`/product/${item.id}`, { token: adminToken, method: 'PATCH', body: { colorVariants: colors } });
+  assert.equal(response.status, 200); assert.equal(response.body.data.total_qty, 6); assert.deepEqual(response.body.data.sizes, ['S', 'M']);
+  const shared = await request(`/product/${item.id}`, { token: adminToken, method: 'PATCH', body: { name: 'Ortak isim değişti', total_qty: 999 } });
+  assert.equal(shared.body.data.total_qty, 6); assert.deepEqual(shared.body.data.colorVariants, colors);
+  const cart = (await request('/cart', { method: 'POST', token: ownerToken })).body.data;
+  const lines = [{ productId: item.id, colorId: 'black', size: 'S', quantity: 2 }, { productId: item.id, colorId: 'blue', size: 'M', quantity: 4 }];
+  const valid = await request(`/cart/${cart.id}`, { token: ownerToken, method: 'PUT', body: lines });
+  assert.equal(valid.status, 200); assert.equal(valid.body.data.subtotal, '600'); assert.equal(valid.body.data.cartProducts.find((l: { colorId: string }) => l.colorId === 'blue').color, 'Mavi');
+  assert.equal((await request(`/cart/${cart.id}`, { token: ownerToken, method: 'PUT', body: [{ productId: item.id, colorId: 'black', size: 'M', quantity: 1 }] })).status, 409);
+  assert.equal((await request(`/cart/${cart.id}`, { token: ownerToken, method: 'PUT', body: [{ productId: item.id, size: 'S', quantity: 1 }] })).status, 400);
+  assert.equal((await request(`/product/${item.id}`, { token: adminToken, method: 'PATCH', body: { colorVariants: [colors[0], colors[0]] } })).status, 400);
+});
+
+test('merge previews without writes, archives source rows, preserves aliases and shared stock', async () => {
+  const a = await prisma.product.create({ data: { name: 'Birleşecek gömlek', details: 'Ana açıklama korunacak', sizes: ['S', 'M'], total_qty: 5, price: '100', categoryId, variant: 'Siyah', images: ['black.webp'] } });
+  const b = await prisma.product.create({ data: { name: 'Birleşecek gömlek', details: 'Mavi açıklama arşivlenecek', sizes: ['S', 'M'], total_qty: 5, price: '100', categoryId, variant: 'Mavi', images: ['blue.webp'] } });
+  const selection = { productIds: [a.id, b.id], primaryId: a.id };
+  assert.equal((await request('/product/merge/preview', { method: 'POST', token: ownerToken, body: selection })).status, 403);
+  const preview = await request('/product/merge/preview', { method: 'POST', token: adminToken, body: selection });
+  assert.equal(preview.status, 200); assert.equal(preview.body.data.total_qty, 10);
+  assert.equal((await prisma.product.findUniqueOrThrow({ where: { id: b.id } })).mergedIntoId, null);
+  await prisma.product.update({ where: { id: b.id }, data: { total_qty: 6 } });
+  assert.equal((await request('/product/merge', { method: 'POST', token: adminToken, body: { ...selection, fingerprint: preview.body.data.fingerprint } })).status, 409);
+  const refreshed = await request('/product/merge/preview', { method: 'POST', token: adminToken, body: selection });
+  const merged = await request('/product/merge', { method: 'POST', token: adminToken, body: { ...selection, fingerprint: refreshed.body.data.fingerprint } });
+  assert.equal(merged.status, 200); assert.equal(merged.body.data.total_qty, 11); assert.equal(merged.body.data.colorVariants[1].images[0], 'blue.webp');
+  const archive = await prisma.product.findUniqueOrThrow({ where: { id: b.id } }); assert.equal(archive.mergedIntoId, a.id); assert.equal(archive.details, b.details); assert.equal(archive.total_qty, 6);
+  assert.equal((await request(`/product/${b.id}`)).body.data.id, a.id);
+  const visible = (await request('/product')).body.data; assert(visible.some((p: { id: number }) => p.id === a.id)); assert(!visible.some((p: { id: number }) => p.id === b.id));
+  const cart = (await request('/cart', { method: 'POST', token: ownerToken })).body.data;
+  const blue = `p${b.id}`;
+  assert.equal((await request(`/cart/${cart.id}`, { method: 'PUT', token: ownerToken, body: [{ productId: b.id, size: 'M', quantity: 2 }] })).status, 200);
+  const over = await request(`/cart/${cart.id}`, { method: 'PUT', token: ownerToken, body: [{ productId: a.id, colorId: blue, size: 'M', quantity: 4 }, { productId: a.id, colorId: blue, size: 'S', quantity: 3 }] });
+  assert.equal(over.status, 409);
+  assert.equal((await request(`/product/${b.id}`, { method: 'PATCH', token: adminToken, body: { total_qty: 999 } })).status, 409);
+  assert.equal((await request('/product/merge', { method: 'POST', token: adminToken, body: { ...selection, fingerprint: refreshed.body.data.fingerprint } })).status, 409);
+});

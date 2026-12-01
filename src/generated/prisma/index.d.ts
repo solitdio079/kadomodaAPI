@@ -2127,6 +2127,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ProductCountOutputType
+   */
+
+  export type ProductCountOutputType = {
+    mergedProducts: number
+  }
+
+  export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mergedProducts?: boolean | ProductCountOutputTypeCountMergedProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductCountOutputType
+     */
+    select?: ProductCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountMergedProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductWhereInput
+  }
+
+
+  /**
    * Count Type OrderCountOutputType
    */
 
@@ -4735,6 +4766,7 @@ export namespace Prisma {
     id: number | null
     total_qty: number | null
     price: Decimal | null
+    mergedIntoId: number | null
     campaignId: number | null
     categoryId: number | null
   }
@@ -4743,6 +4775,7 @@ export namespace Prisma {
     id: number | null
     total_qty: number | null
     price: Decimal | null
+    mergedIntoId: number | null
     campaignId: number | null
     categoryId: number | null
   }
@@ -4754,6 +4787,7 @@ export namespace Prisma {
     total_qty: number | null
     price: Decimal | null
     variant: string | null
+    mergedIntoId: number | null
     campaignId: number | null
     categoryId: number | null
     isDemo: boolean | null
@@ -4767,6 +4801,7 @@ export namespace Prisma {
     total_qty: number | null
     price: Decimal | null
     variant: string | null
+    mergedIntoId: number | null
     campaignId: number | null
     categoryId: number | null
     isDemo: boolean | null
@@ -4782,6 +4817,8 @@ export namespace Prisma {
     price: number
     images: number
     variant: number
+    colorVariants: number
+    mergedIntoId: number
     campaignId: number
     categoryId: number
     isDemo: number
@@ -4794,6 +4831,7 @@ export namespace Prisma {
     id?: true
     total_qty?: true
     price?: true
+    mergedIntoId?: true
     campaignId?: true
     categoryId?: true
   }
@@ -4802,6 +4840,7 @@ export namespace Prisma {
     id?: true
     total_qty?: true
     price?: true
+    mergedIntoId?: true
     campaignId?: true
     categoryId?: true
   }
@@ -4813,6 +4852,7 @@ export namespace Prisma {
     total_qty?: true
     price?: true
     variant?: true
+    mergedIntoId?: true
     campaignId?: true
     categoryId?: true
     isDemo?: true
@@ -4826,6 +4866,7 @@ export namespace Prisma {
     total_qty?: true
     price?: true
     variant?: true
+    mergedIntoId?: true
     campaignId?: true
     categoryId?: true
     isDemo?: true
@@ -4841,6 +4882,8 @@ export namespace Prisma {
     price?: true
     images?: true
     variant?: true
+    colorVariants?: true
+    mergedIntoId?: true
     campaignId?: true
     categoryId?: true
     isDemo?: true
@@ -4943,6 +4986,8 @@ export namespace Prisma {
     price: Decimal
     images: string[]
     variant: string
+    colorVariants: JsonValue
+    mergedIntoId: number | null
     campaignId: number | null
     categoryId: number
     isDemo: boolean
@@ -4977,12 +5022,17 @@ export namespace Prisma {
     price?: boolean
     images?: boolean
     variant?: boolean
+    colorVariants?: boolean
+    mergedIntoId?: boolean
     campaignId?: boolean
     categoryId?: boolean
     isDemo?: boolean
     seedKey?: boolean
+    mergedInto?: boolean | Product$mergedIntoArgs<ExtArgs>
+    mergedProducts?: boolean | Product$mergedProductsArgs<ExtArgs>
     campaign?: boolean | Product$campaignArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
+    _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
   export type ProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4994,10 +5044,13 @@ export namespace Prisma {
     price?: boolean
     images?: boolean
     variant?: boolean
+    colorVariants?: boolean
+    mergedIntoId?: boolean
     campaignId?: boolean
     categoryId?: boolean
     isDemo?: boolean
     seedKey?: boolean
+    mergedInto?: boolean | Product$mergedIntoArgs<ExtArgs>
     campaign?: boolean | Product$campaignArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
@@ -5011,10 +5064,13 @@ export namespace Prisma {
     price?: boolean
     images?: boolean
     variant?: boolean
+    colorVariants?: boolean
+    mergedIntoId?: boolean
     campaignId?: boolean
     categoryId?: boolean
     isDemo?: boolean
     seedKey?: boolean
+    mergedInto?: boolean | Product$mergedIntoArgs<ExtArgs>
     campaign?: boolean | Product$campaignArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
@@ -5028,22 +5084,29 @@ export namespace Prisma {
     price?: boolean
     images?: boolean
     variant?: boolean
+    colorVariants?: boolean
+    mergedIntoId?: boolean
     campaignId?: boolean
     categoryId?: boolean
     isDemo?: boolean
     seedKey?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "details" | "sizes" | "total_qty" | "price" | "images" | "variant" | "campaignId" | "categoryId" | "isDemo" | "seedKey", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "details" | "sizes" | "total_qty" | "price" | "images" | "variant" | "colorVariants" | "mergedIntoId" | "campaignId" | "categoryId" | "isDemo" | "seedKey", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mergedInto?: boolean | Product$mergedIntoArgs<ExtArgs>
+    mergedProducts?: boolean | Product$mergedProductsArgs<ExtArgs>
     campaign?: boolean | Product$campaignArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
+    _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mergedInto?: boolean | Product$mergedIntoArgs<ExtArgs>
     campaign?: boolean | Product$campaignArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
   }
   export type ProductIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mergedInto?: boolean | Product$mergedIntoArgs<ExtArgs>
     campaign?: boolean | Product$campaignArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
   }
@@ -5051,6 +5114,8 @@ export namespace Prisma {
   export type $ProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Product"
     objects: {
+      mergedInto: Prisma.$ProductPayload<ExtArgs> | null
+      mergedProducts: Prisma.$ProductPayload<ExtArgs>[]
       campaign: Prisma.$CampaignPayload<ExtArgs> | null
       category: Prisma.$CategoryPayload<ExtArgs>
     }
@@ -5063,6 +5128,8 @@ export namespace Prisma {
       price: Prisma.Decimal
       images: string[]
       variant: string
+      colorVariants: Prisma.JsonValue
+      mergedIntoId: number | null
       campaignId: number | null
       categoryId: number
       isDemo: boolean
@@ -5461,6 +5528,8 @@ export namespace Prisma {
    */
   export interface Prisma__ProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    mergedInto<T extends Product$mergedIntoArgs<ExtArgs> = {}>(args?: Subset<T, Product$mergedIntoArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    mergedProducts<T extends Product$mergedProductsArgs<ExtArgs> = {}>(args?: Subset<T, Product$mergedProductsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     campaign<T extends Product$campaignArgs<ExtArgs> = {}>(args?: Subset<T, Product$campaignArgs<ExtArgs>>): Prisma__CampaignClient<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     category<T extends CategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CategoryDefaultArgs<ExtArgs>>): Prisma__CategoryClient<$Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
@@ -5500,6 +5569,8 @@ export namespace Prisma {
     readonly price: FieldRef<"Product", 'Decimal'>
     readonly images: FieldRef<"Product", 'String[]'>
     readonly variant: FieldRef<"Product", 'String'>
+    readonly colorVariants: FieldRef<"Product", 'Json'>
+    readonly mergedIntoId: FieldRef<"Product", 'Int'>
     readonly campaignId: FieldRef<"Product", 'Int'>
     readonly categoryId: FieldRef<"Product", 'Int'>
     readonly isDemo: FieldRef<"Product", 'Boolean'>
@@ -5902,6 +5973,49 @@ export namespace Prisma {
      * Limit how many Products to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Product.mergedInto
+   */
+  export type Product$mergedIntoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Product
+     */
+    select?: ProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Product
+     */
+    omit?: ProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductInclude<ExtArgs> | null
+    where?: ProductWhereInput
+  }
+
+  /**
+   * Product.mergedProducts
+   */
+  export type Product$mergedProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Product
+     */
+    select?: ProductSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Product
+     */
+    omit?: ProductOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductInclude<ExtArgs> | null
+    where?: ProductWhereInput
+    orderBy?: ProductOrderByWithRelationInput | ProductOrderByWithRelationInput[]
+    cursor?: ProductWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductScalarFieldEnum | ProductScalarFieldEnum[]
   }
 
   /**
@@ -7143,6 +7257,8 @@ export namespace Prisma {
     productId: number | null
     name: string | null
     size: string | null
+    colorId: string | null
+    color: string | null
     quantity: number | null
     image: string | null
     orderId: number | null
@@ -7153,6 +7269,8 @@ export namespace Prisma {
     productId: number | null
     name: string | null
     size: string | null
+    colorId: string | null
+    color: string | null
     quantity: number | null
     image: string | null
     orderId: number | null
@@ -7163,6 +7281,8 @@ export namespace Prisma {
     productId: number
     name: number
     size: number
+    colorId: number
+    color: number
     quantity: number
     image: number
     orderId: number
@@ -7189,6 +7309,8 @@ export namespace Prisma {
     productId?: true
     name?: true
     size?: true
+    colorId?: true
+    color?: true
     quantity?: true
     image?: true
     orderId?: true
@@ -7199,6 +7321,8 @@ export namespace Prisma {
     productId?: true
     name?: true
     size?: true
+    colorId?: true
+    color?: true
     quantity?: true
     image?: true
     orderId?: true
@@ -7209,6 +7333,8 @@ export namespace Prisma {
     productId?: true
     name?: true
     size?: true
+    colorId?: true
+    color?: true
     quantity?: true
     image?: true
     orderId?: true
@@ -7306,6 +7432,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId: string | null
+    color: string | null
     quantity: number
     image: string
     orderId: number
@@ -7335,6 +7463,8 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     orderId?: boolean
@@ -7346,6 +7476,8 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     orderId?: boolean
@@ -7357,6 +7489,8 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     orderId?: boolean
@@ -7368,12 +7502,14 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     orderId?: boolean
   }
 
-  export type OrderProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "size" | "quantity" | "image" | "orderId", ExtArgs["result"]["orderProduct"]>
+  export type OrderProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "size" | "colorId" | "color" | "quantity" | "image" | "orderId", ExtArgs["result"]["orderProduct"]>
   export type OrderProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
   }
@@ -7394,6 +7530,8 @@ export namespace Prisma {
       productId: number
       name: string
       size: string
+      colorId: string | null
+      color: string | null
       quantity: number
       image: string
       orderId: number
@@ -7825,6 +7963,8 @@ export namespace Prisma {
     readonly productId: FieldRef<"OrderProduct", 'Int'>
     readonly name: FieldRef<"OrderProduct", 'String'>
     readonly size: FieldRef<"OrderProduct", 'String'>
+    readonly colorId: FieldRef<"OrderProduct", 'String'>
+    readonly color: FieldRef<"OrderProduct", 'String'>
     readonly quantity: FieldRef<"OrderProduct", 'Int'>
     readonly image: FieldRef<"OrderProduct", 'String'>
     readonly orderId: FieldRef<"OrderProduct", 'Int'>
@@ -10490,6 +10630,8 @@ export namespace Prisma {
     productId: number | null
     name: string | null
     size: string | null
+    colorId: string | null
+    color: string | null
     quantity: number | null
     image: string | null
     cartId: number | null
@@ -10501,6 +10643,8 @@ export namespace Prisma {
     productId: number | null
     name: string | null
     size: string | null
+    colorId: string | null
+    color: string | null
     quantity: number | null
     image: string | null
     cartId: number | null
@@ -10512,6 +10656,8 @@ export namespace Prisma {
     productId: number
     name: number
     size: number
+    colorId: number
+    color: number
     quantity: number
     image: number
     cartId: number
@@ -10541,6 +10687,8 @@ export namespace Prisma {
     productId?: true
     name?: true
     size?: true
+    colorId?: true
+    color?: true
     quantity?: true
     image?: true
     cartId?: true
@@ -10552,6 +10700,8 @@ export namespace Prisma {
     productId?: true
     name?: true
     size?: true
+    colorId?: true
+    color?: true
     quantity?: true
     image?: true
     cartId?: true
@@ -10563,6 +10713,8 @@ export namespace Prisma {
     productId?: true
     name?: true
     size?: true
+    colorId?: true
+    color?: true
     quantity?: true
     image?: true
     cartId?: true
@@ -10661,6 +10813,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId: string | null
+    color: string | null
     quantity: number
     image: string
     cartId: number
@@ -10691,6 +10845,8 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     cartId?: boolean
@@ -10703,6 +10859,8 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     cartId?: boolean
@@ -10715,6 +10873,8 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     cartId?: boolean
@@ -10727,13 +10887,15 @@ export namespace Prisma {
     productId?: boolean
     name?: boolean
     size?: boolean
+    colorId?: boolean
+    color?: boolean
     quantity?: boolean
     image?: boolean
     cartId?: boolean
     price?: boolean
   }
 
-  export type CartProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "size" | "quantity" | "image" | "cartId" | "price", ExtArgs["result"]["cartProduct"]>
+  export type CartProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "size" | "colorId" | "color" | "quantity" | "image" | "cartId" | "price", ExtArgs["result"]["cartProduct"]>
   export type CartProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart?: boolean | CartDefaultArgs<ExtArgs>
   }
@@ -10754,6 +10916,8 @@ export namespace Prisma {
       productId: number
       name: string
       size: string
+      colorId: string | null
+      color: string | null
       quantity: number
       image: string
       cartId: number
@@ -11186,6 +11350,8 @@ export namespace Prisma {
     readonly productId: FieldRef<"CartProduct", 'Int'>
     readonly name: FieldRef<"CartProduct", 'String'>
     readonly size: FieldRef<"CartProduct", 'String'>
+    readonly colorId: FieldRef<"CartProduct", 'String'>
+    readonly color: FieldRef<"CartProduct", 'String'>
     readonly quantity: FieldRef<"CartProduct", 'Int'>
     readonly image: FieldRef<"CartProduct", 'String'>
     readonly cartId: FieldRef<"CartProduct", 'Int'>
@@ -17295,6 +17461,8 @@ export namespace Prisma {
     price: 'price',
     images: 'images',
     variant: 'variant',
+    colorVariants: 'colorVariants',
+    mergedIntoId: 'mergedIntoId',
     campaignId: 'campaignId',
     categoryId: 'categoryId',
     isDemo: 'isDemo',
@@ -17320,6 +17488,8 @@ export namespace Prisma {
     productId: 'productId',
     name: 'name',
     size: 'size',
+    colorId: 'colorId',
+    color: 'color',
     quantity: 'quantity',
     image: 'image',
     orderId: 'orderId'
@@ -17353,6 +17523,8 @@ export namespace Prisma {
     productId: 'productId',
     name: 'name',
     size: 'size',
+    colorId: 'colorId',
+    color: 'color',
     quantity: 'quantity',
     image: 'image',
     cartId: 'cartId',
@@ -17554,6 +17726,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+
+
+
+  /**
    * Reference to a field of type 'OrderStatus'
    */
   export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -17592,20 +17778,6 @@ export namespace Prisma {
    * Reference to a field of type 'Status[]'
    */
   export type ListEnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Status[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -17797,10 +17969,14 @@ export namespace Prisma {
     price?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     images?: StringNullableListFilter<"Product">
     variant?: StringFilter<"Product"> | string
+    colorVariants?: JsonFilter<"Product">
+    mergedIntoId?: IntNullableFilter<"Product"> | number | null
     campaignId?: IntNullableFilter<"Product"> | number | null
     categoryId?: IntFilter<"Product"> | number
     isDemo?: BoolFilter<"Product"> | boolean
     seedKey?: StringNullableFilter<"Product"> | string | null
+    mergedInto?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
+    mergedProducts?: ProductListRelationFilter
     campaign?: XOR<CampaignNullableScalarRelationFilter, CampaignWhereInput> | null
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
   }
@@ -17814,10 +17990,14 @@ export namespace Prisma {
     price?: SortOrder
     images?: SortOrder
     variant?: SortOrder
+    colorVariants?: SortOrder
+    mergedIntoId?: SortOrderInput | SortOrder
     campaignId?: SortOrderInput | SortOrder
     categoryId?: SortOrder
     isDemo?: SortOrder
     seedKey?: SortOrderInput | SortOrder
+    mergedInto?: ProductOrderByWithRelationInput
+    mergedProducts?: ProductOrderByRelationAggregateInput
     campaign?: CampaignOrderByWithRelationInput
     category?: CategoryOrderByWithRelationInput
   }
@@ -17835,9 +18015,13 @@ export namespace Prisma {
     price?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
     images?: StringNullableListFilter<"Product">
     variant?: StringFilter<"Product"> | string
+    colorVariants?: JsonFilter<"Product">
+    mergedIntoId?: IntNullableFilter<"Product"> | number | null
     campaignId?: IntNullableFilter<"Product"> | number | null
     categoryId?: IntFilter<"Product"> | number
     isDemo?: BoolFilter<"Product"> | boolean
+    mergedInto?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
+    mergedProducts?: ProductListRelationFilter
     campaign?: XOR<CampaignNullableScalarRelationFilter, CampaignWhereInput> | null
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
   }, "id" | "seedKey">
@@ -17851,6 +18035,8 @@ export namespace Prisma {
     price?: SortOrder
     images?: SortOrder
     variant?: SortOrder
+    colorVariants?: SortOrder
+    mergedIntoId?: SortOrderInput | SortOrder
     campaignId?: SortOrderInput | SortOrder
     categoryId?: SortOrder
     isDemo?: SortOrder
@@ -17874,6 +18060,8 @@ export namespace Prisma {
     price?: DecimalWithAggregatesFilter<"Product"> | Decimal | DecimalJsLike | number | string
     images?: StringNullableListFilter<"Product">
     variant?: StringWithAggregatesFilter<"Product"> | string
+    colorVariants?: JsonWithAggregatesFilter<"Product">
+    mergedIntoId?: IntNullableWithAggregatesFilter<"Product"> | number | null
     campaignId?: IntNullableWithAggregatesFilter<"Product"> | number | null
     categoryId?: IntWithAggregatesFilter<"Product"> | number
     isDemo?: BoolWithAggregatesFilter<"Product"> | boolean
@@ -17954,6 +18142,8 @@ export namespace Prisma {
     productId?: IntFilter<"OrderProduct"> | number
     name?: StringFilter<"OrderProduct"> | string
     size?: StringFilter<"OrderProduct"> | string
+    colorId?: StringNullableFilter<"OrderProduct"> | string | null
+    color?: StringNullableFilter<"OrderProduct"> | string | null
     quantity?: IntFilter<"OrderProduct"> | number
     image?: StringFilter<"OrderProduct"> | string
     orderId?: IntFilter<"OrderProduct"> | number
@@ -17965,6 +18155,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrderInput | SortOrder
+    color?: SortOrderInput | SortOrder
     quantity?: SortOrder
     image?: SortOrder
     orderId?: SortOrder
@@ -17979,6 +18171,8 @@ export namespace Prisma {
     productId?: IntFilter<"OrderProduct"> | number
     name?: StringFilter<"OrderProduct"> | string
     size?: StringFilter<"OrderProduct"> | string
+    colorId?: StringNullableFilter<"OrderProduct"> | string | null
+    color?: StringNullableFilter<"OrderProduct"> | string | null
     quantity?: IntFilter<"OrderProduct"> | number
     image?: StringFilter<"OrderProduct"> | string
     orderId?: IntFilter<"OrderProduct"> | number
@@ -17990,6 +18184,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrderInput | SortOrder
+    color?: SortOrderInput | SortOrder
     quantity?: SortOrder
     image?: SortOrder
     orderId?: SortOrder
@@ -18008,6 +18204,8 @@ export namespace Prisma {
     productId?: IntWithAggregatesFilter<"OrderProduct"> | number
     name?: StringWithAggregatesFilter<"OrderProduct"> | string
     size?: StringWithAggregatesFilter<"OrderProduct"> | string
+    colorId?: StringNullableWithAggregatesFilter<"OrderProduct"> | string | null
+    color?: StringNullableWithAggregatesFilter<"OrderProduct"> | string | null
     quantity?: IntWithAggregatesFilter<"OrderProduct"> | number
     image?: StringWithAggregatesFilter<"OrderProduct"> | string
     orderId?: IntWithAggregatesFilter<"OrderProduct"> | number
@@ -18128,6 +18326,8 @@ export namespace Prisma {
     productId?: IntFilter<"CartProduct"> | number
     name?: StringFilter<"CartProduct"> | string
     size?: StringFilter<"CartProduct"> | string
+    colorId?: StringNullableFilter<"CartProduct"> | string | null
+    color?: StringNullableFilter<"CartProduct"> | string | null
     quantity?: IntFilter<"CartProduct"> | number
     image?: StringFilter<"CartProduct"> | string
     cartId?: IntFilter<"CartProduct"> | number
@@ -18140,6 +18340,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrderInput | SortOrder
+    color?: SortOrderInput | SortOrder
     quantity?: SortOrder
     image?: SortOrder
     cartId?: SortOrder
@@ -18155,6 +18357,8 @@ export namespace Prisma {
     productId?: IntFilter<"CartProduct"> | number
     name?: StringFilter<"CartProduct"> | string
     size?: StringFilter<"CartProduct"> | string
+    colorId?: StringNullableFilter<"CartProduct"> | string | null
+    color?: StringNullableFilter<"CartProduct"> | string | null
     quantity?: IntFilter<"CartProduct"> | number
     image?: StringFilter<"CartProduct"> | string
     cartId?: IntFilter<"CartProduct"> | number
@@ -18167,6 +18371,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrderInput | SortOrder
+    color?: SortOrderInput | SortOrder
     quantity?: SortOrder
     image?: SortOrder
     cartId?: SortOrder
@@ -18186,6 +18392,8 @@ export namespace Prisma {
     productId?: IntWithAggregatesFilter<"CartProduct"> | number
     name?: StringWithAggregatesFilter<"CartProduct"> | string
     size?: StringWithAggregatesFilter<"CartProduct"> | string
+    colorId?: StringNullableWithAggregatesFilter<"CartProduct"> | string | null
+    color?: StringNullableWithAggregatesFilter<"CartProduct"> | string | null
     quantity?: IntWithAggregatesFilter<"CartProduct"> | number
     image?: StringWithAggregatesFilter<"CartProduct"> | string
     cartId?: IntWithAggregatesFilter<"CartProduct"> | number
@@ -18695,8 +18903,11 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: boolean
     seedKey?: string | null
+    mergedInto?: ProductCreateNestedOneWithoutMergedProductsInput
+    mergedProducts?: ProductCreateNestedManyWithoutMergedIntoInput
     campaign?: CampaignCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
   }
@@ -18710,10 +18921,13 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
     campaignId?: number | null
     categoryId: number
     isDemo?: boolean
     seedKey?: string | null
+    mergedProducts?: ProductUncheckedCreateNestedManyWithoutMergedIntoInput
   }
 
   export type ProductUpdateInput = {
@@ -18724,8 +18938,11 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedInto?: ProductUpdateOneWithoutMergedProductsNestedInput
+    mergedProducts?: ProductUpdateManyWithoutMergedIntoNestedInput
     campaign?: CampaignUpdateOneWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
   }
@@ -18739,10 +18956,13 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
     campaignId?: NullableIntFieldUpdateOperationsInput | number | null
     categoryId?: IntFieldUpdateOperationsInput | number
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedProducts?: ProductUncheckedUpdateManyWithoutMergedIntoNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -18754,6 +18974,8 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
     campaignId?: number | null
     categoryId: number
     isDemo?: boolean
@@ -18768,6 +18990,7 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
   }
@@ -18781,6 +19004,8 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
     campaignId?: NullableIntFieldUpdateOperationsInput | number | null
     categoryId?: IntFieldUpdateOperationsInput | number
     isDemo?: BoolFieldUpdateOperationsInput | boolean
@@ -18850,6 +19075,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     order: OrderCreateNestedOneWithoutOrderProductsInput
@@ -18860,6 +19087,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     orderId: number
@@ -18869,6 +19098,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     order?: OrderUpdateOneRequiredWithoutOrderProductsNestedInput
@@ -18879,6 +19110,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     orderId?: IntFieldUpdateOperationsInput | number
@@ -18889,6 +19122,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     orderId: number
@@ -18898,6 +19133,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
   }
@@ -18907,6 +19144,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     orderId?: IntFieldUpdateOperationsInput | number
@@ -19010,6 +19249,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     price: Decimal | DecimalJsLike | number | string
@@ -19021,6 +19262,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     cartId: number
@@ -19031,6 +19274,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19042,6 +19287,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     cartId?: IntFieldUpdateOperationsInput | number
@@ -19053,6 +19300,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     cartId: number
@@ -19063,6 +19312,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19073,6 +19324,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     cartId?: IntFieldUpdateOperationsInput | number
@@ -19731,6 +19984,29 @@ export namespace Prisma {
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
@@ -19743,6 +20019,17 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type ProductNullableScalarRelationFilter = {
+    is?: ProductWhereInput | null
+    isNot?: ProductWhereInput | null
+  }
+
+  export type ProductListRelationFilter = {
+    every?: ProductWhereInput
+    some?: ProductWhereInput
+    none?: ProductWhereInput
+  }
+
   export type CampaignNullableScalarRelationFilter = {
     is?: CampaignWhereInput | null
     isNot?: CampaignWhereInput | null
@@ -19751,6 +20038,10 @@ export namespace Prisma {
   export type CategoryScalarRelationFilter = {
     is?: CategoryWhereInput
     isNot?: CategoryWhereInput
+  }
+
+  export type ProductOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type ProductCountOrderByAggregateInput = {
@@ -19762,6 +20053,8 @@ export namespace Prisma {
     price?: SortOrder
     images?: SortOrder
     variant?: SortOrder
+    colorVariants?: SortOrder
+    mergedIntoId?: SortOrder
     campaignId?: SortOrder
     categoryId?: SortOrder
     isDemo?: SortOrder
@@ -19772,6 +20065,7 @@ export namespace Prisma {
     id?: SortOrder
     total_qty?: SortOrder
     price?: SortOrder
+    mergedIntoId?: SortOrder
     campaignId?: SortOrder
     categoryId?: SortOrder
   }
@@ -19783,6 +20077,7 @@ export namespace Prisma {
     total_qty?: SortOrder
     price?: SortOrder
     variant?: SortOrder
+    mergedIntoId?: SortOrder
     campaignId?: SortOrder
     categoryId?: SortOrder
     isDemo?: SortOrder
@@ -19796,6 +20091,7 @@ export namespace Prisma {
     total_qty?: SortOrder
     price?: SortOrder
     variant?: SortOrder
+    mergedIntoId?: SortOrder
     campaignId?: SortOrder
     categoryId?: SortOrder
     isDemo?: SortOrder
@@ -19806,6 +20102,7 @@ export namespace Prisma {
     id?: SortOrder
     total_qty?: SortOrder
     price?: SortOrder
+    mergedIntoId?: SortOrder
     campaignId?: SortOrder
     categoryId?: SortOrder
   }
@@ -19824,6 +20121,32 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -19927,6 +20250,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrder
+    color?: SortOrder
     quantity?: SortOrder
     image?: SortOrder
     orderId?: SortOrder
@@ -19944,6 +20269,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrder
+    color?: SortOrder
     quantity?: SortOrder
     image?: SortOrder
     orderId?: SortOrder
@@ -19954,6 +20281,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrder
+    color?: SortOrder
     quantity?: SortOrder
     image?: SortOrder
     orderId?: SortOrder
@@ -20067,6 +20396,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrder
+    color?: SortOrder
     quantity?: SortOrder
     image?: SortOrder
     cartId?: SortOrder
@@ -20086,6 +20417,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrder
+    color?: SortOrder
     quantity?: SortOrder
     image?: SortOrder
     cartId?: SortOrder
@@ -20097,6 +20430,8 @@ export namespace Prisma {
     productId?: SortOrder
     name?: SortOrder
     size?: SortOrder
+    colorId?: SortOrder
+    color?: SortOrder
     quantity?: SortOrder
     image?: SortOrder
     cartId?: SortOrder
@@ -20109,16 +20444,6 @@ export namespace Prisma {
     quantity?: SortOrder
     cartId?: SortOrder
     price?: SortOrder
-  }
-
-  export type ProductListRelationFilter = {
-    every?: ProductWhereInput
-    some?: ProductWhereInput
-    none?: ProductWhereInput
-  }
-
-  export type ProductOrderByRelationAggregateInput = {
-    _count?: SortOrder
   }
 
   export type CampaignCountOrderByAggregateInput = {
@@ -20308,29 +20633,6 @@ export namespace Prisma {
     authorId?: SortOrder
     postId?: SortOrder
   }
-  export type JsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
   export type JsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -20384,32 +20686,6 @@ export namespace Prisma {
 
   export type SiteContentSumOrderByAggregateInput = {
     revision?: SortOrder
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
   export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -20734,6 +21010,19 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type ProductCreateNestedOneWithoutMergedProductsInput = {
+    create?: XOR<ProductCreateWithoutMergedProductsInput, ProductUncheckedCreateWithoutMergedProductsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutMergedProductsInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductCreateNestedManyWithoutMergedIntoInput = {
+    create?: XOR<ProductCreateWithoutMergedIntoInput, ProductUncheckedCreateWithoutMergedIntoInput> | ProductCreateWithoutMergedIntoInput[] | ProductUncheckedCreateWithoutMergedIntoInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutMergedIntoInput | ProductCreateOrConnectWithoutMergedIntoInput[]
+    createMany?: ProductCreateManyMergedIntoInputEnvelope
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
   export type CampaignCreateNestedOneWithoutProductsInput = {
     create?: XOR<CampaignCreateWithoutProductsInput, CampaignUncheckedCreateWithoutProductsInput>
     connectOrCreate?: CampaignCreateOrConnectWithoutProductsInput
@@ -20744,6 +21033,13 @@ export namespace Prisma {
     create?: XOR<CategoryCreateWithoutProductsInput, CategoryUncheckedCreateWithoutProductsInput>
     connectOrCreate?: CategoryCreateOrConnectWithoutProductsInput
     connect?: CategoryWhereUniqueInput
+  }
+
+  export type ProductUncheckedCreateNestedManyWithoutMergedIntoInput = {
+    create?: XOR<ProductCreateWithoutMergedIntoInput, ProductUncheckedCreateWithoutMergedIntoInput> | ProductCreateWithoutMergedIntoInput[] | ProductUncheckedCreateWithoutMergedIntoInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutMergedIntoInput | ProductCreateOrConnectWithoutMergedIntoInput[]
+    createMany?: ProductCreateManyMergedIntoInputEnvelope
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
   }
 
   export type ProductUpdatesizesInput = {
@@ -20762,6 +21058,30 @@ export namespace Prisma {
   export type ProductUpdateimagesInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type ProductUpdateOneWithoutMergedProductsNestedInput = {
+    create?: XOR<ProductCreateWithoutMergedProductsInput, ProductUncheckedCreateWithoutMergedProductsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutMergedProductsInput
+    upsert?: ProductUpsertWithoutMergedProductsInput
+    disconnect?: ProductWhereInput | boolean
+    delete?: ProductWhereInput | boolean
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutMergedProductsInput, ProductUpdateWithoutMergedProductsInput>, ProductUncheckedUpdateWithoutMergedProductsInput>
+  }
+
+  export type ProductUpdateManyWithoutMergedIntoNestedInput = {
+    create?: XOR<ProductCreateWithoutMergedIntoInput, ProductUncheckedCreateWithoutMergedIntoInput> | ProductCreateWithoutMergedIntoInput[] | ProductUncheckedCreateWithoutMergedIntoInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutMergedIntoInput | ProductCreateOrConnectWithoutMergedIntoInput[]
+    upsert?: ProductUpsertWithWhereUniqueWithoutMergedIntoInput | ProductUpsertWithWhereUniqueWithoutMergedIntoInput[]
+    createMany?: ProductCreateManyMergedIntoInputEnvelope
+    set?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    disconnect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    delete?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    update?: ProductUpdateWithWhereUniqueWithoutMergedIntoInput | ProductUpdateWithWhereUniqueWithoutMergedIntoInput[]
+    updateMany?: ProductUpdateManyWithWhereWithoutMergedIntoInput | ProductUpdateManyWithWhereWithoutMergedIntoInput[]
+    deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
   }
 
   export type CampaignUpdateOneWithoutProductsNestedInput = {
@@ -20788,6 +21108,20 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type ProductUncheckedUpdateManyWithoutMergedIntoNestedInput = {
+    create?: XOR<ProductCreateWithoutMergedIntoInput, ProductUncheckedCreateWithoutMergedIntoInput> | ProductCreateWithoutMergedIntoInput[] | ProductUncheckedCreateWithoutMergedIntoInput[]
+    connectOrCreate?: ProductCreateOrConnectWithoutMergedIntoInput | ProductCreateOrConnectWithoutMergedIntoInput[]
+    upsert?: ProductUpsertWithWhereUniqueWithoutMergedIntoInput | ProductUpsertWithWhereUniqueWithoutMergedIntoInput[]
+    createMany?: ProductCreateManyMergedIntoInputEnvelope
+    set?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    disconnect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    delete?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+    update?: ProductUpdateWithWhereUniqueWithoutMergedIntoInput | ProductUpdateWithWhereUniqueWithoutMergedIntoInput[]
+    updateMany?: ProductUpdateManyWithWhereWithoutMergedIntoInput | ProductUpdateManyWithWhereWithoutMergedIntoInput[]
+    deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
   }
 
   export type OrderProductCreateNestedManyWithoutOrderInput = {
@@ -21463,6 +21797,29 @@ export namespace Prisma {
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
   }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
@@ -21540,29 +21897,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusFilter<$PrismaModel>
     _max?: NestedEnumStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -21978,6 +22312,87 @@ export namespace Prisma {
     data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutAddressInput>
   }
 
+  export type ProductCreateWithoutMergedProductsInput = {
+    name: string
+    details?: string
+    sizes?: ProductCreatesizesInput | string[]
+    total_qty: number
+    price: Decimal | DecimalJsLike | number | string
+    images?: ProductCreateimagesInput | string[]
+    variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    isDemo?: boolean
+    seedKey?: string | null
+    mergedInto?: ProductCreateNestedOneWithoutMergedProductsInput
+    campaign?: CampaignCreateNestedOneWithoutProductsInput
+    category: CategoryCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductUncheckedCreateWithoutMergedProductsInput = {
+    id?: number
+    name: string
+    details?: string
+    sizes?: ProductCreatesizesInput | string[]
+    total_qty: number
+    price: Decimal | DecimalJsLike | number | string
+    images?: ProductCreateimagesInput | string[]
+    variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
+    campaignId?: number | null
+    categoryId: number
+    isDemo?: boolean
+    seedKey?: string | null
+  }
+
+  export type ProductCreateOrConnectWithoutMergedProductsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutMergedProductsInput, ProductUncheckedCreateWithoutMergedProductsInput>
+  }
+
+  export type ProductCreateWithoutMergedIntoInput = {
+    name: string
+    details?: string
+    sizes?: ProductCreatesizesInput | string[]
+    total_qty: number
+    price: Decimal | DecimalJsLike | number | string
+    images?: ProductCreateimagesInput | string[]
+    variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    isDemo?: boolean
+    seedKey?: string | null
+    mergedProducts?: ProductCreateNestedManyWithoutMergedIntoInput
+    campaign?: CampaignCreateNestedOneWithoutProductsInput
+    category: CategoryCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductUncheckedCreateWithoutMergedIntoInput = {
+    id?: number
+    name: string
+    details?: string
+    sizes?: ProductCreatesizesInput | string[]
+    total_qty: number
+    price: Decimal | DecimalJsLike | number | string
+    images?: ProductCreateimagesInput | string[]
+    variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    campaignId?: number | null
+    categoryId: number
+    isDemo?: boolean
+    seedKey?: string | null
+    mergedProducts?: ProductUncheckedCreateNestedManyWithoutMergedIntoInput
+  }
+
+  export type ProductCreateOrConnectWithoutMergedIntoInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutMergedIntoInput, ProductUncheckedCreateWithoutMergedIntoInput>
+  }
+
+  export type ProductCreateManyMergedIntoInputEnvelope = {
+    data: ProductCreateManyMergedIntoInput | ProductCreateManyMergedIntoInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CampaignCreateWithoutProductsInput = {
     name: string
     image?: string | null
@@ -22016,6 +22431,86 @@ export namespace Prisma {
   export type CategoryCreateOrConnectWithoutProductsInput = {
     where: CategoryWhereUniqueInput
     create: XOR<CategoryCreateWithoutProductsInput, CategoryUncheckedCreateWithoutProductsInput>
+  }
+
+  export type ProductUpsertWithoutMergedProductsInput = {
+    update: XOR<ProductUpdateWithoutMergedProductsInput, ProductUncheckedUpdateWithoutMergedProductsInput>
+    create: XOR<ProductCreateWithoutMergedProductsInput, ProductUncheckedCreateWithoutMergedProductsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutMergedProductsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutMergedProductsInput, ProductUncheckedUpdateWithoutMergedProductsInput>
+  }
+
+  export type ProductUpdateWithoutMergedProductsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    sizes?: ProductUpdatesizesInput | string[]
+    total_qty?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    images?: ProductUpdateimagesInput | string[]
+    variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedInto?: ProductUpdateOneWithoutMergedProductsNestedInput
+    campaign?: CampaignUpdateOneWithoutProductsNestedInput
+    category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutMergedProductsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    sizes?: ProductUpdatesizesInput | string[]
+    total_qty?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    images?: ProductUpdateimagesInput | string[]
+    variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
+    campaignId?: NullableIntFieldUpdateOperationsInput | number | null
+    categoryId?: IntFieldUpdateOperationsInput | number
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ProductUpsertWithWhereUniqueWithoutMergedIntoInput = {
+    where: ProductWhereUniqueInput
+    update: XOR<ProductUpdateWithoutMergedIntoInput, ProductUncheckedUpdateWithoutMergedIntoInput>
+    create: XOR<ProductCreateWithoutMergedIntoInput, ProductUncheckedCreateWithoutMergedIntoInput>
+  }
+
+  export type ProductUpdateWithWhereUniqueWithoutMergedIntoInput = {
+    where: ProductWhereUniqueInput
+    data: XOR<ProductUpdateWithoutMergedIntoInput, ProductUncheckedUpdateWithoutMergedIntoInput>
+  }
+
+  export type ProductUpdateManyWithWhereWithoutMergedIntoInput = {
+    where: ProductScalarWhereInput
+    data: XOR<ProductUpdateManyMutationInput, ProductUncheckedUpdateManyWithoutMergedIntoInput>
+  }
+
+  export type ProductScalarWhereInput = {
+    AND?: ProductScalarWhereInput | ProductScalarWhereInput[]
+    OR?: ProductScalarWhereInput[]
+    NOT?: ProductScalarWhereInput | ProductScalarWhereInput[]
+    id?: IntFilter<"Product"> | number
+    name?: StringFilter<"Product"> | string
+    details?: StringFilter<"Product"> | string
+    sizes?: StringNullableListFilter<"Product">
+    total_qty?: IntFilter<"Product"> | number
+    price?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
+    images?: StringNullableListFilter<"Product">
+    variant?: StringFilter<"Product"> | string
+    colorVariants?: JsonFilter<"Product">
+    mergedIntoId?: IntNullableFilter<"Product"> | number | null
+    campaignId?: IntNullableFilter<"Product"> | number | null
+    categoryId?: IntFilter<"Product"> | number
+    isDemo?: BoolFilter<"Product"> | boolean
+    seedKey?: StringNullableFilter<"Product"> | string | null
   }
 
   export type CampaignUpsertWithoutProductsInput = {
@@ -22074,6 +22569,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
   }
@@ -22083,6 +22580,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
   }
@@ -22199,6 +22698,8 @@ export namespace Prisma {
     productId?: IntFilter<"OrderProduct"> | number
     name?: StringFilter<"OrderProduct"> | string
     size?: StringFilter<"OrderProduct"> | string
+    colorId?: StringNullableFilter<"OrderProduct"> | string | null
+    color?: StringNullableFilter<"OrderProduct"> | string | null
     quantity?: IntFilter<"OrderProduct"> | number
     image?: StringFilter<"OrderProduct"> | string
     orderId?: IntFilter<"OrderProduct"> | number
@@ -22404,6 +22905,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     price: Decimal | DecimalJsLike | number | string
@@ -22414,6 +22917,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     price: Decimal | DecimalJsLike | number | string
@@ -22487,6 +22992,8 @@ export namespace Prisma {
     productId?: IntFilter<"CartProduct"> | number
     name?: StringFilter<"CartProduct"> | string
     size?: StringFilter<"CartProduct"> | string
+    colorId?: StringNullableFilter<"CartProduct"> | string | null
+    color?: StringNullableFilter<"CartProduct"> | string | null
     quantity?: IntFilter<"CartProduct"> | number
     image?: StringFilter<"CartProduct"> | string
     cartId?: IntFilter<"CartProduct"> | number
@@ -22579,8 +23086,11 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: boolean
     seedKey?: string | null
+    mergedInto?: ProductCreateNestedOneWithoutMergedProductsInput
+    mergedProducts?: ProductCreateNestedManyWithoutMergedIntoInput
     category: CategoryCreateNestedOneWithoutProductsInput
   }
 
@@ -22593,9 +23103,12 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
     categoryId: number
     isDemo?: boolean
     seedKey?: string | null
+    mergedProducts?: ProductUncheckedCreateNestedManyWithoutMergedIntoInput
   }
 
   export type ProductCreateOrConnectWithoutCampaignInput = {
@@ -22622,24 +23135,6 @@ export namespace Prisma {
   export type ProductUpdateManyWithWhereWithoutCampaignInput = {
     where: ProductScalarWhereInput
     data: XOR<ProductUpdateManyMutationInput, ProductUncheckedUpdateManyWithoutCampaignInput>
-  }
-
-  export type ProductScalarWhereInput = {
-    AND?: ProductScalarWhereInput | ProductScalarWhereInput[]
-    OR?: ProductScalarWhereInput[]
-    NOT?: ProductScalarWhereInput | ProductScalarWhereInput[]
-    id?: IntFilter<"Product"> | number
-    name?: StringFilter<"Product"> | string
-    details?: StringFilter<"Product"> | string
-    sizes?: StringNullableListFilter<"Product">
-    total_qty?: IntFilter<"Product"> | number
-    price?: DecimalFilter<"Product"> | Decimal | DecimalJsLike | number | string
-    images?: StringNullableListFilter<"Product">
-    variant?: StringFilter<"Product"> | string
-    campaignId?: IntNullableFilter<"Product"> | number | null
-    categoryId?: IntFilter<"Product"> | number
-    isDemo?: BoolFilter<"Product"> | boolean
-    seedKey?: StringNullableFilter<"Product"> | string | null
   }
 
   export type CategoryCreateWithoutChildrenInput = {
@@ -22699,8 +23194,11 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: boolean
     seedKey?: string | null
+    mergedInto?: ProductCreateNestedOneWithoutMergedProductsInput
+    mergedProducts?: ProductCreateNestedManyWithoutMergedIntoInput
     campaign?: CampaignCreateNestedOneWithoutProductsInput
   }
 
@@ -22713,9 +23211,12 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
     campaignId?: number | null
     isDemo?: boolean
     seedKey?: string | null
+    mergedProducts?: ProductUncheckedCreateNestedManyWithoutMergedIntoInput
   }
 
   export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -23237,11 +23738,78 @@ export namespace Prisma {
     userId?: IntFieldUpdateOperationsInput | number
   }
 
+  export type ProductCreateManyMergedIntoInput = {
+    id?: number
+    name: string
+    details?: string
+    sizes?: ProductCreatesizesInput | string[]
+    total_qty: number
+    price: Decimal | DecimalJsLike | number | string
+    images?: ProductCreateimagesInput | string[]
+    variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    campaignId?: number | null
+    categoryId: number
+    isDemo?: boolean
+    seedKey?: string | null
+  }
+
+  export type ProductUpdateWithoutMergedIntoInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    sizes?: ProductUpdatesizesInput | string[]
+    total_qty?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    images?: ProductUpdateimagesInput | string[]
+    variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedProducts?: ProductUpdateManyWithoutMergedIntoNestedInput
+    campaign?: CampaignUpdateOneWithoutProductsNestedInput
+    category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutMergedIntoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    sizes?: ProductUpdatesizesInput | string[]
+    total_qty?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    images?: ProductUpdateimagesInput | string[]
+    variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    campaignId?: NullableIntFieldUpdateOperationsInput | number | null
+    categoryId?: IntFieldUpdateOperationsInput | number
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedProducts?: ProductUncheckedUpdateManyWithoutMergedIntoNestedInput
+  }
+
+  export type ProductUncheckedUpdateManyWithoutMergedIntoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    sizes?: ProductUpdatesizesInput | string[]
+    total_qty?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    images?: ProductUpdateimagesInput | string[]
+    variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    campaignId?: NullableIntFieldUpdateOperationsInput | number | null
+    categoryId?: IntFieldUpdateOperationsInput | number
+    isDemo?: BoolFieldUpdateOperationsInput | boolean
+    seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type OrderProductCreateManyOrderInput = {
     id?: number
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
   }
@@ -23250,6 +23818,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
   }
@@ -23259,6 +23829,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
   }
@@ -23268,6 +23840,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
   }
@@ -23277,6 +23851,8 @@ export namespace Prisma {
     productId: number
     name: string
     size: string
+    colorId?: string | null
+    color?: string | null
     quantity: number
     image: string
     price: Decimal | DecimalJsLike | number | string
@@ -23286,6 +23862,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -23296,6 +23874,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -23306,6 +23886,8 @@ export namespace Prisma {
     productId?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
+    colorId?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     image?: StringFieldUpdateOperationsInput | string
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -23320,6 +23902,8 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
     categoryId: number
     isDemo?: boolean
     seedKey?: string | null
@@ -23333,8 +23917,11 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedInto?: ProductUpdateOneWithoutMergedProductsNestedInput
+    mergedProducts?: ProductUpdateManyWithoutMergedIntoNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
   }
 
@@ -23347,9 +23934,12 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
     categoryId?: IntFieldUpdateOperationsInput | number
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedProducts?: ProductUncheckedUpdateManyWithoutMergedIntoNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCampaignInput = {
@@ -23361,6 +23951,8 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
     categoryId?: IntFieldUpdateOperationsInput | number
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -23382,6 +23974,8 @@ export namespace Prisma {
     price: Decimal | DecimalJsLike | number | string
     images?: ProductCreateimagesInput | string[]
     variant: string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: number | null
     campaignId?: number | null
     isDemo?: boolean
     seedKey?: string | null
@@ -23419,8 +24013,11 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedInto?: ProductUpdateOneWithoutMergedProductsNestedInput
+    mergedProducts?: ProductUpdateManyWithoutMergedIntoNestedInput
     campaign?: CampaignUpdateOneWithoutProductsNestedInput
   }
 
@@ -23433,9 +24030,12 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
     campaignId?: NullableIntFieldUpdateOperationsInput | number | null
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null
+    mergedProducts?: ProductUncheckedUpdateManyWithoutMergedIntoNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -23447,6 +24047,8 @@ export namespace Prisma {
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     images?: ProductUpdateimagesInput | string[]
     variant?: StringFieldUpdateOperationsInput | string
+    colorVariants?: JsonNullValueInput | InputJsonValue
+    mergedIntoId?: NullableIntFieldUpdateOperationsInput | number | null
     campaignId?: NullableIntFieldUpdateOperationsInput | number | null
     isDemo?: BoolFieldUpdateOperationsInput | boolean
     seedKey?: NullableStringFieldUpdateOperationsInput | string | null

@@ -63,8 +63,8 @@ Neither script runs automatically on deployment. Neither has been run on product
   omitted. Supply categoryId; campaignId is optional/nullable. Multipart numbers
   are validated. Bulk CSV/XLSX imports require categoryId and validate all rows
   before insertion. Uploaded spreadsheets stay outside public storage.
-- Cart replacement accepts an array of { productId, size, quantity } only. Prices,
-  discounts and totals come from the database. Size/aggregate stock validation and
+- Cart replacement accepts an array of { productId, colorId?, size, quantity } only. Prices,
+  discounts and totals come from the database. Color/size stock validation (aggregate for legacy products) and
   replacement are atomic. A cart does not reserve inventory.
 - Address input uses zipCode, mapped to zipcode. userId is not accepted; ownership
   comes from authentication. Addresses referenced by orders cannot be edited.
@@ -93,7 +93,7 @@ Passed locally: TypeScript, 7 unit tests, 10 integration tests, all 15 migration
 on a fresh database, and a schema drift check with no differences. No production
 database changes, push or deployment were performed.
 
-Before sales: per-size stock/reservations, immutable order/address/price snapshots,
+Before sales: inventory reservations and stock decrement on confirmed orders, immutable order/address/price snapshots,
 shipping quotes, provider-verified payments, idempotent webhooks, refunds and full
 purchase tests. Account recovery/session lifecycle, branded transactional emails
 and the storefront admin UI remain later milestones. There is no runtime switch
@@ -182,3 +182,63 @@ Verified on an isolated local database: all 63 source names, ordering and parent
 links match; migration preserved 11 existing product-category assignments. The
 integration suite also covers hierarchy CRUD, cycles, descendant reads, and
 protected deletion. No production migration has been executed by this change.
+
+## Color groups and per-size inventory
+
+Migration `20261201000000_product_color_inventory` adds `Product.colorVariants`
+and optional color snapshots to cart/order lines. Deploy the API/migration before
+this storefront release. Existing products retain their original aggregate stock
+and sizes; no quantities are guessed or distributed during migration.
+
+A product can contain up to 30 colors, each with a stable ID, a color name, and
+up to 20 `{ size, quantity }` entries. Example multipart `colorVariants` value:
+
+```json
+[{"id":"black","color":"Siyah","sizes":[{"size":"M","quantity":3}]},{"id":"blue","color":"Mavi","sizes":[{"size":"S","quantity":2},{"size":"M","quantity":0}]}]
+```
+
+POST/PUT accept JSON serialized in multipart fields; PATCH also accepts the array
+in a JSON body. IDs must remain stable when renaming colors. Blank/duplicate
+colors, duplicate sizes, negative/fractional counts, empty matrices and excessive
+row counts are rejected. For grouped products the API derives `total_qty`,
+`sizes` and the legacy `variant` summary from the matrix, including on text-only
+updates. Each color-size combination has its own stock cap. Cart payloads require
+`colorId` for grouped products; names, color labels, prices and stock come from
+the database. Cart writes validate stock but do not reserve or decrement it.
+Checkout remains closed.
+
+Product name, description, price, campaign, category and images are shared across
+colors. Existing separate product records can be explicitly merged through the administrator preview described below.
+Bulk spreadsheet rows continue to import as legacy single-color products and can
+be converted through the editor by entering the exact size counts.
+
+
+## Merge existing same-name products
+
+Administrator endpoints `POST /product/merge/preview` and `POST /product/merge`
+require ADMIN access. Preview accepts `{productIds, primaryId}`; commit also
+requires the returned fingerprint. Commit revalidates all source data in a
+serializable transaction and rejects stale previews. Name (Turkish case and
+whitespace normalized), price, category, campaign and demo status must agree.
+Duplicate color names are rejected. Differing descriptions are explicitly shown
+in the preview; the chosen primary description becomes shared.
+
+Source rows are retained with `mergedIntoId`, omitted from the catalog, and kept
+for recovery of descriptions and images. Product GET resolves old IDs to the
+primary; catalog `mergedProducts` aliases support old storefront links, carts
+and favorites. Existing orders remain unchanged. Color images are retained per
+variant. Cart lines are moved to the primary with their color preserved.
+
+Legacy multi-size records become variants with `sharedStock`, keeping the exact
+original quantity shared across their listed sizes. Their per-size quantities
+remain zero until the administrator explicitly converts them to separate counts.
+The editor labels this state; clients and API enforce the per-color pool across
+sizes. This prevents multiplying a five-unit record into five units per size.
+
+The default `npx tsx scripts/merge-catalog.ts` creates a **read-only** report and
+product-only backup, including conflict checks and fingerprints. Use `--report`
+with a new path to preserve older reports. Only after deploying API + storefront:
+`npx tsx scripts/merge-catalog.ts --apply <report-path> --api-deployed`.
+All reported groups commit together or roll back together if any source changed.
+Migration alone does not merge data. Production merge has not been applied by
+these local development tests.

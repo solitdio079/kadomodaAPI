@@ -98,3 +98,31 @@ test('pricing uses database values and exact decimal rounding', async () => {
 test('pricing rejects missing products, invalid sizes and combined overstock', async () => {
   for (const lines of [[{ productId: 2, size: 'M', quantity: 1 }], [{ productId: 1, size: 'XL', quantity: 1 }], [{ productId: 1, size: 'S', quantity: 2 }, { productId: 1, size: 'M', quantity: 2 }]]) await assert.rejects(priceLines(tx, lines));
 });
+
+test('color inventory rejects duplicate colors, duplicate sizes and invalid quantities', async () => {
+  const { colorVariantsSchema, variantSummary } = await import('../src/services/colorVariants.js');
+  const black = { id: 'black', color: 'Siyah', sizes: [{ size: 'S', quantity: 2 }, { size: 'M', quantity: 0 }] };
+  assert.deepEqual(variantSummary(colorVariantsSchema.parse([black, { id: 'blue', color: 'Mavi', sizes: [{ size: 'L', quantity: 3 }] }])), { total_qty: 5, sizes: ['S', 'M', 'L'], variant: 'Siyah, Mavi' });
+  for (const value of [[], [black, black], [black, { ...black, id: 'other', color: 'SİYAH' }], [{ ...black, sizes: [black.sizes[0], black.sizes[0]] }], [{ ...black, sizes: [{ size: 'M', quantity: -1 }] }], [{ ...black, sizes: [{ size: 'M', quantity: 1.5 }] }]]) assert.equal(colorVariantsSchema.safeParse(value).success, false);
+});
+test('pricing requires the chosen color and caps each color-size separately', async () => {
+  const colors = [{ id: 'black', color: 'Siyah', sizes: [{ size: 'S', quantity: 1 }, { size: 'M', quantity: 0 }] }, { id: 'blue', color: 'Mavi', sizes: [{ size: 'M', quantity: 3 }] }];
+  const db = { product: { findMany: async () => [{ ...product, colorVariants: colors }] } } as unknown as Prisma.TransactionClient;
+  const result = await priceLines(db, [{ productId: 1, colorId: 'black', size: 'S', quantity: 1 }, { productId: 1, colorId: 'blue', size: 'M', quantity: 3 }]);
+  assert.equal(result.quoted[1].color, 'Mavi'); assert.equal(result.quoted[1].colorId, 'blue');
+  for (const line of [{ productId: 1, size: 'S', quantity: 1 }, { productId: 1, colorId: 'unknown', size: 'S', quantity: 1 }, { productId: 1, colorId: 'black', size: 'M', quantity: 1 }, { productId: 1, colorId: 'blue', size: 'S', quantity: 1 }, { productId: 1, colorId: 'black', size: 'S', quantity: 2 }]) await assert.rejects(priceLines(db, [line]));
+  await assert.rejects(priceLines(db, [{ productId: 1, colorId: 'black', size: 'S', quantity: 1 }, { productId: 1, colorId: 'black', size: 'S', quantity: 1 }]));
+  assert.ok(cartFields.safeParse([{ productId: 1, colorId: 'black', size: 'M', quantity: 1 }, { productId: 1, colorId: 'blue', size: 'M', quantity: 1 }]).success);
+});
+
+test('same-name merge preserves legacy color totals and photos without inventing size quantities', async () => {
+  const { mergePlan } = await import('../src/services/productMerge.js');
+  const base = { ...product, details: 'Ortak açıklama', categoryId: 1, campaignId: null, isDemo: false, mergedIntoId: null, colorVariants: [], seedKey: null, variant: 'Siyah' };
+  const rows = [base, { ...base, id: 2, name: ' ÜRÜN ', variant: 'Mavi', images: ['blue.webp'], details: 'Diğer açıklama' }] as unknown as import('../src/generated/prisma/index.js').Product[];
+  const plan = mergePlan(rows);
+  assert.equal(plan.total_qty, 6); assert.equal(plan.colors[0].sharedStock, 3); assert.deepEqual(plan.colors[0].sizes.map(s => s.quantity), [0, 0]);
+  assert.deepEqual(plan.colors[1].images, ['blue.webp']); assert.equal(plan.descriptionDiffers, true);
+  assert.throws(() => mergePlan([rows[0], { ...rows[1], price: new Prisma.Decimal('20') }]));
+  assert.throws(() => mergePlan([rows[0], { ...rows[1], variant: 'Siyah' }]));
+  assert.throws(() => mergePlan([rows[0], { ...rows[1], categoryId: 99 }]));
+});

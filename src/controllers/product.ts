@@ -5,15 +5,16 @@ import { productFields, productPatch } from '../validation/commerce.js';
 import { validate, idParam, notFound, HttpError } from '../middleware/http.js';
 import { readProductImport, productKey, type ImportIssue } from '../services/productImport.js';
 import { unlink } from 'node:fs/promises';
+import { readColorVariants, variantSummary } from '../services/colorVariants.js';
 import { descendantIds } from '../services/categoryTree.js';
 
 export const validateProduct = validate(productFields);
 export const validateProductPatch = validate(productPatch);
-const include = { campaign: true, category: true };
+const include = { campaign: true, category: true, mergedProducts: { select: { id: true } } };
 function files(req: Request) { return Array.isArray(req.files) ? req.files.map(f => f.filename) : []; }
 function productData(body: unknown, patch = false) {
   const { sizesString, ...data } = patch ? productPatch.parse(body) : productFields.parse(body);
-  return { ...data, ...(sizesString !== undefined ? { sizes: sizesString.split(',').map(s => s.trim()) } : {}) };
+  return { ...data, ...(sizesString !== undefined ? { sizes: sizesString.split(',').map(s => s.trim()) } : {}), ...(data.colorVariants ? variantSummary(data.colorVariants) : {}) };
 }
 async function checkRelations(data: { categoryId?: number; campaignId?: number | null }) {
   if (data.categoryId !== undefined && !await prisma.category.findUnique({ where: { id: data.categoryId } }))
@@ -26,8 +27,7 @@ export async function createOneProduct(req: Request, res: Response) {
   await checkRelations(body);
   const images = files(req);
   if (!images.length) throw new HttpError(400, 'IMAGE_REQUIRED', 'En az bir ürün görseli yükleyin.');
-  const { sizesString, ...fields } = body;
-  const data = await prisma.product.create({ data: { ...fields, sizes: sizesString.split(',').map(s => s.trim()), images }, include });
+  const data = await prisma.product.create({ data: { ...productData(body), images } as Prisma.ProductUncheckedCreateInput, include });
   res.status(201).json({ data, message: 'Ürün oluşturuldu.' });
 }
 export async function putProduct(req: Request, res: Response) {
@@ -36,7 +36,7 @@ export async function putProduct(req: Request, res: Response) {
   await checkRelations(body);
   const images = files(req);
   // Replacing text never erases images unless new uploads were supplied.
-  const data = await prisma.product.update({ where: { id }, data: { ...productData(body), campaignId: body.campaignId ?? null, ...(images.length ? { images } : {}) }, include });
+  const data = await updateInventory(id, { ...productData(body), campaignId: body.campaignId ?? null }, images);
   res.json({ data, message: 'Ürün güncellendi.' });
 }
 export async function patchProduct(req: Request, res: Response) {
@@ -44,20 +44,31 @@ export async function patchProduct(req: Request, res: Response) {
   const fields = productData(req.body, true);
   await checkRelations(fields);
   const images = files(req);
-  const data = await prisma.product.update({ where: { id }, data: { ...fields, ...(images.length ? { images } : {}) }, include });
+  const data = await updateInventory(id, fields, images);
   res.json({ data, message: 'Ürün güncellendi.' });
 }
+// A legacy text-only editor cannot overwrite a grouped product's inventory totals.
+async function updateInventory(id: number, fields: ReturnType<typeof productData>, images: string[]) {
+  return prisma.$transaction(async tx => {
+    const current = await tx.product.findUnique({ where: { id } });
+    if (!current) notFound();
+    if (current.mergedIntoId) throw new HttpError(409, 'MERGED_PRODUCT', 'Bu ürün birleştirildi. Ana ürünü düzenleyin.');
+    const variants = fields.colorVariants ?? readColorVariants(current.colorVariants);
+    return tx.product.update({ where: { id }, data: { ...fields, ...(variants.length ? variantSummary(variants) : {}), ...(images.length ? { images } : {}) }, include });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+}
 export async function getOneProduct(req: Request, res: Response) {
-  const data = await prisma.product.findUnique({ where: { id: idParam(req.params.productId) }, include });
+  let data = await prisma.product.findUnique({ where: { id: idParam(req.params.productId) }, include });
+  if (data?.mergedIntoId) data = await prisma.product.findUnique({ where: { id: data.mergedIntoId }, include });
   if (!data) notFound();
   res.json({ data });
 }
-export async function getAllProducts(_req: Request, res: Response) { res.json({ data: await prisma.product.findMany({ include, orderBy: { id: 'desc' } }) }); }
-export async function getCampaignProducts(req: Request, res: Response) { res.json({ data: await prisma.product.findMany({ where: { campaignId: idParam(req.params.campaignId) }, include }) }); }
+export async function getAllProducts(_req: Request, res: Response) { res.json({ data: await prisma.product.findMany({ where: { mergedIntoId: null }, include, orderBy: { id: 'desc' } }) }); }
+export async function getCampaignProducts(req: Request, res: Response) { res.json({ data: await prisma.product.findMany({ where: { mergedIntoId: null, campaignId: idParam(req.params.campaignId) }, include }) }); }
 export async function getCategoryProducts(req: Request, res: Response) {
   const id = idParam(req.params.categoryId);
   const categories = await prisma.category.findMany({ select: { id: true, parentId: true } });
-  res.json({ data: await prisma.product.findMany({ where: { categoryId: { in: descendantIds(categories, id) } }, include }) });
+  res.json({ data: await prisma.product.findMany({ where: { mergedIntoId: null, categoryId: { in: descendantIds(categories, id) } }, include }) });
 }
 export async function deleteProduct(req: Request, res: Response) {
   await prisma.product.delete({ where: { id: idParam(req.params.productId) } });
